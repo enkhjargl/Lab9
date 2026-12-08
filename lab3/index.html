@@ -1,0 +1,138 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS Lab 3-1</title>
+
+    <style>
+        /* General page styling */
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f5fb;
+            color: #25243a;
+            margin: 0;
+            padding: 30px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #4b3f9e;
+        }
+
+        h2 {
+            color: #4b3f9e;
+            margin-bottom: 12px;
+        }
+
+        .example {
+            background-color: white;
+            padding: 22px;
+            margin: 20px auto;
+            max-width: 700px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0, 0, 0, 0.07);
+        }
+
+        /* 1. CSS MARGIN */
+        .margin-box {
+            background-color: #ccecff;
+            margin: 30px; /* Adds space outside the element */
+            padding: 15px;
+        }
+
+        /* 2. CSS PADDING */
+        .padding-box {
+            background-color: #ffdce8;
+            padding: 30px; /* Adds space inside the element */
+        }
+
+        /* 3. CSS ALIGN */
+        .align-box {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 120px;
+            background-color: #d8f5df;
+            text-align: center;
+            /* Centers content horizontally and vertically */
+        }
+
+        /* 4. CSS BORDER & OUTLINE */
+        .border-box {
+            border: 3px solid #4b3f9e;
+            outline: 3px dashed #f08a5d;
+            padding: 18px;
+            margin: 8px;
+            /* Border surrounds the element */
+            /* Outline appears outside the border */
+        }
+
+        /* 5. CSS OPACITY */
+        .opacity-box {
+            background-color: #7c6fe0;
+            color: white;
+            opacity: 0.5;
+            padding: 20px;
+            /* Makes the element 50% transparent */
+        }
+
+        /* 6. CSS !IMPORTANT */
+        .important-box {
+            color: blue;
+            color: #e34b65 !important;
+            font-weight: bold;
+            /* !important gives this declaration priority */
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>CSS Lab 3-1</h1>
+
+    <section class="example">
+        <h2>1. CSS Margin</h2>
+        <div class="margin-box">
+            This is an example of CSS Margin.
+        </div>
+    </section>
+
+    <section class="example">
+        <h2>2. CSS Padding</h2>
+        <div class="padding-box">
+            This is an example of CSS Padding.
+        </div>
+    </section>
+
+    <section class="example">
+        <h2>3. CSS Align</h2>
+        <div class="align-box">
+            This text is centered horizontally and vertically.
+        </div>
+    </section>
+
+    <section class="example">
+        <h2>4. CSS Border &amp; Outline</h2>
+        <div class="border-box">
+            This is an example of Border and Outline.
+        </div>
+    </section>
+
+    <section class="example">
+        <h2>5. CSS Opacity</h2>
+        <div class="opacity-box">
+            This element has 50% opacity.
+        </div>
+    </section>
+
+    <section class="example">
+        <h2>6. CSS !important</h2>
+        <p class="important-box">
+            This text is red because of !important.
+        </p>
+    </section>
+
+</body>
+</html>

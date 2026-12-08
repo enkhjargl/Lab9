@@ -1,0 +1,237 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lab 5 - Responsive Website</title>
+
+    <style>
+        /* GENERAL STYLING */
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 30px;
+            font-family: Arial, sans-serif;
+            background-color: white;
+        }
+
+        /* NAVIGATION MENU */
+        .navbar {
+            background-color: #65b9f0;
+            padding: 18px;
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+        }
+
+        .navbar a {
+            background-color: #eeeeee;
+            color: black;
+            text-decoration: none;
+            padding: 10px 25px;
+            box-shadow: 0 2px 4px #999;
+            text-align: center;
+        }
+
+        /* MAIN LAYOUT */
+        .layout {
+            display: grid;
+            grid-template-columns: 30% 70%;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        /* PROFILE SECTION */
+        .profile {
+            background-color: #dddddd;
+            padding: 25px;
+            text-align: center;
+        }
+
+        .profile-image {
+            width: 120px;
+            height: 170px;
+            background-color: #666666;
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0 auto 25px;
+            font-weight: bold;
+        }
+
+        .profile h3 {
+            font-size: 16px;
+        }
+
+        .info-line {
+            height: 2px;
+            background-color: black;
+            margin: 18px auto;
+            width: 80%;
+        }
+
+        /* CONTENT SECTION */
+        .content {
+            background-color: #dddddd;
+            min-height: 320px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+        /* FOOTER */
+        .footer {
+            background-color: #f49b91;
+            padding: 25px;
+            text-align: center;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+
+        /* DESKTOP: SCREEN WIDTH ABOVE 900px */
+        @media screen and (min-width: 901px) {
+
+            .layout {
+                grid-template-columns: 30% 70%;
+            }
+
+            .main-area {
+                display: flex;
+                flex-direction: column;
+            }
+
+            .footer {
+                margin-left: calc(30% + 10px);
+            }
+        }
+
+        /* LAPTOP & TABLET: SCREEN WIDTH 601px - 900px */
+        @media screen and (min-width: 601px) and (max-width: 900px) {
+
+            body {
+                padding: 20px;
+            }
+
+            .navbar {
+                gap: 10px;
+            }
+
+            .navbar a {
+                padding: 10px 15px;
+            }
+
+            .layout {
+                grid-template-columns: 45% 55%;
+            }
+
+            .profile {
+                min-height: 350px;
+            }
+
+            .content {
+                min-height: 350px;
+            }
+
+            .footer {
+                margin-top: 10px;
+            }
+        }
+
+        /* MOBILE: SCREEN WIDTH 600px OR LESS */
+        @media screen and (max-width: 600px) {
+
+            body {
+                padding: 10px;
+            }
+
+            /* Navigation becomes two columns */
+            .navbar {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 12px;
+                padding: 15px;
+            }
+
+            .navbar a {
+                padding: 12px 5px;
+                font-size: 13px;
+            }
+
+            /* Profile and content stack vertically */
+            .layout {
+                display: flex;
+                flex-direction: column;
+            }
+
+            .profile {
+                min-height: 280px;
+            }
+
+            .content {
+                min-height: 280px;
+            }
+
+            .profile-image {
+                width: 110px;
+                height: 120px;
+            }
+
+            .footer {
+                padding: 22px;
+                margin-top: 10px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVIGATION MENU -->
+    <nav class="navbar">
+        <a href="#">Нүүр хуудас</a>
+        <a href="#">Зургууд</a>
+        <a href="#">Бичлэгүүд</a>
+        <a href="#">Газрын зураг</a>
+    </nav>
+
+    <!-- MAIN LAYOUT -->
+    <div class="layout">
+
+        <!-- PROFILE SECTION -->
+        <aside class="profile">
+
+            <div class="profile-image">
+                ПРОФАЙЛ ЗУРАГ
+            </div>
+
+            <h3>Хувийн мэдээлэл</h3>
+
+            <div class="info-line"></div>
+            <div class="info-line"></div>
+            <div class="info-line"></div>
+            <div class="info-line"></div>
+
+        </aside>
+
+        <!-- CONTENT SECTION -->
+        <main class="content">
+            Агуулга
+        </main>
+
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        Гэрийн хаяг
+    </footer>
+
+</body>
+</html>

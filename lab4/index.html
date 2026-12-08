@@ -1,0 +1,232 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lab 4 - Registration Form</title>
+
+    <style>
+        /* General page styling */
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #c8d8d2, #e9e5f2);
+            margin: 0;
+            padding: 40px 20px;
+            color: #333;
+        }
+
+        /* Main form container */
+        .container {
+            max-width: 850px;
+            margin: auto;
+            background-color: white;
+            border-radius: 15px;
+            overflow: hidden;
+            display: flex;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        /* Left side */
+        .left-side {
+            background: linear-gradient(160deg, #4b3f9e, #7c6fe0);
+            color: white;
+            padding: 50px 30px;
+            width: 40%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            text-align: center;
+        }
+
+        .left-side h1 {
+            font-size: 32px;
+        }
+
+        .left-side p {
+            line-height: 1.7;
+        }
+
+        /* Right side form */
+        .right-side {
+            width: 60%;
+            padding: 40px;
+        }
+
+        h2 {
+            color: #4b3f9e;
+            margin-top: 0;
+        }
+
+        /* Form labels */
+        label {
+            display: block;
+            margin: 15px 0 7px;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        /* Input, select and textarea styling */
+        input, select, textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 14px;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: 2px solid #7c6fe0;
+            border-color: #7c6fe0;
+        }
+
+        /* Gender options */
+        .gender {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .gender label {
+            font-weight: normal;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .gender input {
+            width: auto;
+        }
+
+        /* Buttons */
+        .buttons {
+            display: flex;
+            gap: 12px;
+            margin-top: 25px;
+        }
+
+        button {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .submit {
+            background-color: #4b3f9e;
+            color: white;
+        }
+
+        .reset {
+            background-color: #eeeeee;
+            color: #333;
+        }
+
+        button:hover {
+            opacity: 0.8;
+        }
+
+        /* Responsive design for smaller screens */
+        @media (max-width: 650px) {
+            .container {
+                flex-direction: column;
+            }
+
+            .left-side, .right-side {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <!-- Left side introduction -->
+        <div class="left-side">
+            <h1>Join Us!</h1>
+            <p>
+                Create your account and become
+                part of our community.
+            </p>
+        </div>
+
+        <!-- Registration form -->
+        <div class="right-side">
+
+            <h2>Registration Form</h2>
+            <p>Please enter your information below.</p>
+
+            <form>
+
+                <!-- Input: First Name -->
+                <label for="firstname">First Name</label>
+                <input type="text" id="firstname"
+                       placeholder="Enter your first name" required>
+
+                <!-- Input: Last Name -->
+                <label for="lastname">Last Name</label>
+                <input type="text" id="lastname"
+                       placeholder="Enter your last name" required>
+
+                <!-- Input: Email -->
+                <label for="email">Email Address</label>
+                <input type="email" id="email"
+                       placeholder="example@gmail.com" required>
+
+                <!-- Input: Password -->
+                <label for="password">Password</label>
+                <input type="password" id="password"
+                       placeholder="Enter your password" required>
+
+                <!-- Select: Gender dropdown -->
+                <label for="gender">Gender</label>
+                <select id="gender" name="gender">
+                    <option value="">Select gender</option>
+                    <option value="male">Male</option>
+                    <option value="female">Female</option>
+                    <option value="other">Other</option>
+                </select>
+
+                <!-- Input: Date of Birth -->
+                <label for="birthday">Date of Birth</label>
+                <input type="date" id="birthday">
+
+                <!-- Select: Country dropdown -->
+                <label for="country">Country</label>
+                <select id="country" name="country">
+                    <option value="">Select country</option>
+                    <option value="mongolia">Mongolia</option>
+                    <option value="korea">South Korea</option>
+                    <option value="japan">Japan</option>
+                    <option value="usa">United States</option>
+                </select>
+
+                <!-- Textarea: Additional information -->
+                <label for="message">About Me</label>
+                <textarea id="message" rows="4"
+                    placeholder="Tell us something about yourself..."></textarea>
+
+                <!-- Submit and Reset buttons -->
+                <div class="buttons">
+                    <button type="submit" class="submit">
+                        Sign Up
+                    </button>
+
+                    <button type="reset" class="reset">
+                        Cancel
+                    </button>
+                </div>
+
+            </form>
+        </div>
+    </div>
+
+</body>
+</html>

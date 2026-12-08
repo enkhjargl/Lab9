@@ -1,0 +1,569 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lab 7 - Admin Dashboard</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f6fa;
+    color: #333;
+}
+
+.dashboard {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* SIDEBAR */
+.sidebar {
+    width: 220px;
+    background: #fff;
+    padding: 25px 15px;
+    border-right: 1px solid #eee;
+}
+
+.logo {
+    font-size: 23px;
+    font-weight: bold;
+    color: #3695d5;
+    margin-bottom: 35px;
+}
+
+.sidebar h4 {
+    font-size: 11px;
+    color: #999;
+    margin: 20px 10px 10px;
+}
+
+.sidebar a {
+    display: block;
+    padding: 12px;
+    color: #666;
+    text-decoration: none;
+    border-radius: 6px;
+    font-size: 14px;
+    margin-bottom: 5px;
+}
+
+.sidebar a:hover,
+.sidebar a.active {
+    background: #eaf4ff;
+    color: #3695d5;
+}
+
+/* MAIN CONTENT */
+.main {
+    flex: 1;
+    min-width: 0;
+}
+
+/* TOP NAVIGATION */
+.topbar {
+    background: white;
+    padding: 20px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #eee;
+}
+
+.topbar h3 {
+    font-size: 18px;
+}
+
+.admin {
+    color: #3695d5;
+    font-weight: bold;
+}
+
+/* PAGE CONTENT */
+.content {
+    padding: 30px;
+}
+
+.page-title {
+    margin-bottom: 25px;
+    font-size: 24px;
+}
+
+/* STATISTICS CARDS */
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+    margin-bottom: 25px;
+}
+
+.stat-card {
+    background: white;
+    padding: 22px;
+    border-radius: 9px;
+    box-shadow: 0 2px 8px #00000008;
+}
+
+.stat-card p {
+    color: #888;
+    font-size: 13px;
+}
+
+.stat-card h2 {
+    margin-top: 12px;
+    color: #3695d5;
+}
+
+/* CHART SECTION */
+.chart-area {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 20px;
+    margin-bottom: 25px;
+}
+
+.panel {
+    background: white;
+    padding: 22px;
+    border-radius: 9px;
+    box-shadow: 0 2px 8px #00000008;
+}
+
+.panel h3 {
+    margin-bottom: 20px;
+}
+
+/* CSS LINE CHART */
+.chart {
+    height: 220px;
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    border-bottom: 1px solid #ddd;
+    background: repeating-linear-gradient(
+        to bottom,
+        transparent 0,
+        transparent 49px,
+        #eee 50px
+    );
+}
+
+.bar {
+    width: 8%;
+    background: #55a9df;
+    border-radius: 5px 5px 0 0;
+}
+
+/* LOWER CARDS */
+.lower-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+}
+
+.progress {
+    height: 8px;
+    background: #eee;
+    border-radius: 10px;
+    margin-top: 12px;
+    overflow: hidden;
+}
+
+.progress span {
+    display: block;
+    height: 100%;
+    background: #55a9df;
+}
+
+/* USER TABLE */
+.table-container {
+    overflow-x: auto;
+    background: white;
+    border-radius: 9px;
+    padding: 20px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 600px;
+}
+
+th, td {
+    padding: 16px 12px;
+    text-align: left;
+    border-bottom: 1px solid #eee;
+    font-size: 13px;
+}
+
+th {
+    color: #888;
+    background: #fafafa;
+}
+
+.tag {
+    background: #eaf4ff;
+    color: #3695d5;
+    padding: 5px 9px;
+    border-radius: 4px;
+}
+
+/* PROJECT CARDS */
+.project-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+}
+
+.project-card {
+    background: white;
+    border-radius: 9px;
+    padding: 20px;
+    box-shadow: 0 2px 8px #00000008;
+}
+
+.project-card h3 {
+    margin: 18px 0 10px;
+    font-size: 16px;
+}
+
+.project-card p {
+    color: #888;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.project-card small {
+    color: #3695d5;
+    background: #eaf4ff;
+    padding: 5px 8px;
+    border-radius: 4px;
+}
+
+/* BUTTONS */
+button {
+    border: none;
+    padding: 10px 16px;
+    background: #3695d5;
+    color: white;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+/* RESPONSIVE DESIGN */
+@media (max-width: 1000px) {
+    .stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .project-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 650px) {
+    .dashboard {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+    }
+
+    .sidebar a {
+        display: inline-block;
+    }
+
+    .topbar {
+        padding: 18px;
+    }
+
+    .content {
+        padding: 15px;
+    }
+
+    .stats,
+    .chart-area,
+    .lower-cards,
+    .project-grid {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="dashboard">
+
+<!-- SIDEBAR -->
+<aside class="sidebar">
+    <div class="logo">MY ADMIN</div>
+
+    <h4>DASHBOARDS</h4>
+    <a href="#analytics" class="active">📊 Analytics</a>
+    <a href="#users">👥 Contacts</a>
+    <a href="#projects">📁 Projects</a>
+
+    <h4>APPLICATIONS</h4>
+    <a href="#">📅 Calendar</a>
+    <a href="#">💬 Chat</a>
+    <a href="#">✉ Email</a>
+    <a href="#">⚙ Settings</a>
+</aside>
+
+<!-- MAIN SECTION -->
+<main class="main">
+
+    <header class="topbar">
+        <h3>Admin Dashboard</h3>
+        <div class="admin">Administrator 👤</div>
+    </header>
+
+    <div class="content">
+
+        <!-- ANALYTICS DASHBOARD -->
+        <section id="analytics">
+
+            <h1 class="page-title">Analytics</h1>
+
+            <div class="stats">
+                <div class="stat-card">
+                    <p>Total Visitors</p>
+                    <h2>18.2K</h2>
+                </div>
+
+                <div class="stat-card">
+                    <p>Sessions</p>
+                    <h2>3.85K</h2>
+                </div>
+
+                <div class="stat-card">
+                    <p>Bounce Rate</p>
+                    <h2>24.03%</h2>
+                </div>
+
+                <div class="stat-card">
+                    <p>Users</p>
+                    <h2>52K</h2>
+                </div>
+            </div>
+
+            <div class="chart-area">
+
+                <div class="panel">
+                    <h3>Daily Active Users</h3>
+
+                    <div class="chart">
+                        <div class="bar" style="height:55%"></div>
+                        <div class="bar" style="height:75%"></div>
+                        <div class="bar" style="height:45%"></div>
+                        <div class="bar" style="height:90%"></div>
+                        <div class="bar" style="height:60%"></div>
+                        <div class="bar" style="height:35%"></div>
+                        <div class="bar" style="height:70%"></div>
+                        <div class="bar" style="height:50%"></div>
+                    </div>
+                </div>
+
+                <div class="panel">
+                    <h3>User Activity</h3>
+                    <p>Previous Month: 6.2K</p>
+                    <br>
+                    <p>This Month: 8.5K</p>
+                    <br>
+                    <div class="progress">
+                        <span style="width:80%"></span>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="lower-cards">
+                <div class="panel">
+                    <h3>New Visitors</h3>
+                    <h2>1.2K</h2>
+                    <p>Visitors this week</p>
+                </div>
+
+                <div class="panel">
+                    <h3>Visitors by Browser</h3>
+                    <p>Chrome - 82%</p>
+                    <div class="progress"><span style="width:82%"></span></div>
+                    <p>Firefox - 70%</p>
+                    <div class="progress"><span style="width:70%"></span></div>
+                </div>
+
+                <div class="panel">
+                    <h3>Traffic Source</h3>
+                    <p>Social Media</p>
+                    <div class="progress"><span style="width:65%"></span></div>
+                    <p>Direct Traffic</p>
+                    <div class="progress"><span style="width:45%"></span></div>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- USER LIST -->
+        <section id="users" style="margin-top:50px">
+
+            <h1 class="page-title">User List</h1>
+
+            <div class="table-container">
+
+                <div style="display:flex; justify-content:space-between; margin-bottom:20px">
+                    <h3>Contact List</h3>
+                    <button onclick="alert('Add New User')">+ Add New</button>
+                </div>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Position</th>
+                            <th>Email</th>
+                            <th>Tags</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <tr>
+                            <td>Donald Risher</td>
+                            <td>UI/UX Designer</td>
+                            <td>donald@gmail.com</td>
+                            <td><span class="tag">Photoshop</span></td>
+                            <td>•••</td>
+                        </tr>
+
+                        <tr>
+                            <td>Helen Barron</td>
+                            <td>Frontend Developer</td>
+                            <td>helen@gmail.com</td>
+                            <td><span class="tag">HTML</span></td>
+                            <td>•••</td>
+                        </tr>
+
+                        <tr>
+                            <td>Philip Theroux</td>
+                            <td>Backend Developer</td>
+                            <td>philip@gmail.com</td>
+                            <td><span class="tag">Python</span></td>
+                            <td>•••</td>
+                        </tr>
+
+                        <tr>
+                            <td>Justin McClain</td>
+                            <td>Full Stack Developer</td>
+                            <td>justin@gmail.com</td>
+                            <td><span class="tag">Ruby</span></td>
+                            <td>•••</td>
+                        </tr>
+
+                        <tr>
+                            <td>Sharon Carver</td>
+                            <td>Frontend Developer</td>
+                            <td>sharon@gmail.com</td>
+                            <td><span class="tag">CSS</span></td>
+                            <td>•••</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+            </div>
+
+        </section>
+
+        <!-- PROJECT GRID -->
+        <section id="projects" style="margin-top:50px">
+
+            <h1 class="page-title">Projects Grid</h1>
+
+            <div style="margin-bottom:20px">
+                <button onclick="alert('New project')">+ Add New</button>
+            </div>
+
+            <div class="project-grid">
+
+                <div class="project-card">
+                    <small>Design</small>
+                    <h3>Dashboard UI</h3>
+                    <p>Creating a modern dashboard interface.</p>
+                    <br>
+                    <p>Team: 👤 👤</p>
+                </div>
+
+                <div class="project-card">
+                    <small>Development</small>
+                    <h3>Ecommerce App</h3>
+                    <p>Building an online shopping application.</p>
+                    <br>
+                    <p>Team: 👤 👤</p>
+                </div>
+
+                <div class="project-card">
+                    <small>Design</small>
+                    <h3>Calendar App</h3>
+                    <p>A simple application for managing events.</p>
+                    <br>
+                    <p>Team: 👤</p>
+                </div>
+
+                <div class="project-card">
+                    <small>Development</small>
+                    <h3>Kanban Board</h3>
+                    <p>Organizing tasks and project activities.</p>
+                    <br>
+                    <p>Team: 👤 👤</p>
+                </div>
+
+                <div class="project-card">
+                    <small>Development</small>
+                    <h3>Authentication</h3>
+                    <p>Creating a secure login system.</p>
+                    <br>
+                    <p>Team: 👤</p>
+                </div>
+
+                <div class="project-card">
+                    <small>Design</small>
+                    <h3>Landing Page</h3>
+                    <p>Designing a professional website.</p>
+                    <br>
+                    <p>Team: 👤 👤</p>
+                </div>
+
+                <div class="project-card">
+                    <small>Design</small>
+                    <h3>Brand Logo</h3>
+                    <p>Creating a new visual identity.</p>
+                    <br>
+                    <p>Team: 👤</p>
+                </div>
+
+                <div class="project-card">
+                    <small>Development</small>
+                    <h3>Chat App</h3>
+                    <p>Building a messaging application.</p>
+                    <br>
+                    <p>Team: 👤 👤</p>
+                </div>
+
+            </div>
+
+        </section>
+
+    </div>
+</main>
+</div>
+
+</body>
+</html>

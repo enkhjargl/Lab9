@@ -1,0 +1,336 @@
+
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lab 8-1 - Хэрэглэгчийн бүртгэл</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f4f8;
+            margin: 0;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 35px;
+        }
+
+        .main-content {
+            display: flex;
+            gap: 35px;
+            align-items: flex-start;
+        }
+
+        /* Registration form */
+        .form-section {
+            width: 32%;
+        }
+
+        input {
+            width: 100%;
+            padding: 16px;
+            margin-bottom: 18px;
+            border: 2px solid #55a9e8;
+            border-radius: 9px;
+            font-size: 15px;
+            outline: none;
+        }
+
+        input:focus {
+            border-color: #1689df;
+        }
+
+        .register-btn {
+            display: block;
+            margin-left: auto;
+            padding: 14px 30px;
+            background-color: #d7edff;
+            border: 2px solid #1689df;
+            border-radius: 9px;
+            color: #222;
+            font-size: 17px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .register-btn:hover {
+            background-color: #1689df;
+            color: white;
+        }
+
+        /* User table */
+        .table-section {
+            width: 68%;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: center;
+        }
+
+        th, td {
+            border: 2px solid #55a9e8;
+            padding: 16px 10px;
+            font-size: 14px;
+        }
+
+        th {
+            background-color: #e5f3ff;
+            font-weight: bold;
+        }
+
+        td {
+            background-color: #fafafa;
+        }
+
+        .delete-btn {
+            background-color: #ffe0e0;
+            color: red;
+            border: none;
+            padding: 7px 12px;
+            border-radius: 5px;
+            font-size: 17px;
+            cursor: pointer;
+        }
+
+        .delete-btn:hover {
+            background-color: red;
+            color: white;
+        }
+
+        @media (max-width: 700px) {
+            .main-content {
+                flex-direction: column;
+            }
+
+            .form-section,
+            .table-section {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1 id="title">Хэрэглэгчийн бүртгэл</h1>
+
+        <div class="main-content">
+
+            <!-- Registration form -->
+            <div class="form-section">
+
+                <form id="userForm">
+
+                    <input
+                        type="text"
+                        id="surname"
+                        placeholder="Овог..."
+                        required
+                    >
+
+                    <input
+                        type="text"
+                        id="firstname"
+                        placeholder="Нэр..."
+                        required
+                    >
+
+                    <input
+                        type="number"
+                        id="age"
+                        placeholder="Нас..."
+                        min="1"
+                        max="120"
+                        required
+                    >
+
+                    <button type="submit" class="register-btn">
+                        Бүртгэх
+                    </button>
+
+                </form>
+
+            </div>
+
+            <!-- User list table -->
+            <div class="table-section">
+
+                <table id="userTable">
+
+                    <thead>
+                        <tr>
+                            <th>№</th>
+                            <th>ОВОГ</th>
+                            <th>НЭР</th>
+                            <th>НАС</th>
+                            <th>ҮЙЛДЭЛ</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="userList">
+
+                        <!-- Default user -->
+                        <tr>
+                            <td>1</td>
+                            <td>Бат</td>
+                            <td>Болд</td>
+                            <td>30</td>
+                            <td>
+                                <button class="delete-btn">✕</button>
+                            </td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <script>
+
+        // Find HTML elements using getElementById
+        const form = document.getElementById("userForm");
+        const userList = document.getElementById("userList");
+
+        // Find the table using getElementsByTagName
+        const tables = document.getElementsByTagName("table");
+
+        // Find elements using getElementsByClassName
+        const buttons = document.getElementsByClassName("register-btn");
+
+        // Change the title using innerHTML
+        document.getElementById("title").innerHTML =
+            "Хэрэглэгчийн бүртгэл";
+
+        // Register a new user
+        form.addEventListener("submit", function(event) {
+
+            event.preventDefault();
+
+            // Get input values
+            const surname = document.getElementById("surname").value.trim();
+            const firstname = document.getElementById("firstname").value.trim();
+            const age = document.getElementById("age").value;
+
+            // Check the input values
+            if (surname === "" || firstname === "" || age === "") {
+                alert("Бүх талбарыг бөглөнө үү!");
+                return;
+            }
+
+            if (Number(age) < 1 || Number(age) > 120) {
+                alert("Насаа зөв оруулна уу!");
+                return;
+            }
+
+            // Create a new table row
+            const row = document.createElement("tr");
+
+            // Get current number of users
+            const number = userList.children.length + 1;
+
+            // Create table cells
+            const numberCell = document.createElement("td");
+            const surnameCell = document.createElement("td");
+            const firstnameCell = document.createElement("td");
+            const ageCell = document.createElement("td");
+            const actionCell = document.createElement("td");
+
+            // Add text to table cells
+            numberCell.textContent = number;
+            surnameCell.textContent = surname;
+            firstnameCell.textContent = firstname;
+            ageCell.textContent = age;
+
+            // Create delete button
+            const deleteButton = document.createElement("button");
+
+            deleteButton.textContent = "✕";
+            deleteButton.className = "delete-btn";
+
+            // Add delete function
+            deleteButton.addEventListener("click", function() {
+
+                // Remove the selected row
+                row.remove();
+
+                // Update row numbers
+                updateNumbers();
+
+            });
+
+            // Add button to action cell
+            actionCell.appendChild(deleteButton);
+
+            // Add cells to the row
+            row.appendChild(numberCell);
+            row.appendChild(surnameCell);
+            row.appendChild(firstnameCell);
+            row.appendChild(ageCell);
+            row.appendChild(actionCell);
+
+            // Add the new row to the table
+            userList.appendChild(row);
+
+            // Clear input fields
+            form.reset();
+
+        });
+
+        // Delete the default user using removeChild
+        userList.addEventListener("click", function(event) {
+
+            if (event.target.classList.contains("delete-btn")) {
+
+                const row = event.target.parentElement.parentElement;
+
+                userList.removeChild(row);
+
+                updateNumbers();
+
+            }
+
+        });
+
+        // Update table row numbers
+        function updateNumbers() {
+
+            const rows = userList.getElementsByTagName("tr");
+
+            for (let i = 0; i < rows.length; i++) {
+                rows[i].cells[0].textContent = i + 1;
+            }
+
+        }
+
+    </script>
+
+</body>
+</html>

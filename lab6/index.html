@@ -1,0 +1,339 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lab 6 - Bootstrap</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            padding: 25px;
+        }
+
+        h1, h2 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 25px;
+        }
+
+        /* Modal button */
+        .modal-button {
+            display: block;
+            margin: 20px auto 50px;
+        }
+
+        /* Page 11: Responsive layout */
+        .color-box {
+            height: 100px;
+            border-radius: 12px;
+            margin-bottom: 15px;
+        }
+
+        .green {
+            background-color: #00d99a;
+        }
+
+        .blue {
+            background-color: #64b5f6;
+        }
+
+        .red {
+            background-color: #ff5055;
+        }
+
+        .gray {
+            background-color: #d6d6d6;
+        }
+
+        .layout-container {
+            background-color: white;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 50px;
+        }
+
+        /* Page 12: Mobile images */
+        .mobile-image {
+            background-color: #d6d6d6;
+            height: 130px;
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 25px;
+            font-weight: bold;
+        }
+
+        /* Desktop carousel */
+        .carousel-item {
+            height: 350px;
+            background-color: #777;
+            color: white;
+            text-align: center;
+            padding: 100px 20px;
+        }
+
+        .carousel-item h3 {
+            font-size: 35px;
+        }
+
+        .carousel-item p {
+            margin-top: 20px;
+        }
+
+        .carousel {
+            margin-bottom: 50px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Lab 6 - Bootstrap</h1>
+
+    <!-- TASK 1: MODAL FORM -->
+    <h2>1. Modal Form</h2>
+
+    <!-- Button to open modal -->
+    <button type="button"
+            class="btn btn-primary modal-button"
+            data-bs-toggle="modal"
+            data-bs-target="#registerModal">
+        Open Registration Form
+    </button>
+
+    <!-- Bootstrap Modal -->
+    <div class="modal fade" id="registerModal" tabindex="-1">
+
+        <div class="modal-dialog modal-dialog-centered">
+
+            <div class="modal-content">
+
+                <!-- Modal Header -->
+                <div class="modal-header">
+                    <h5 class="modal-title">Registration Form</h5>
+
+                    <button type="button"
+                            class="btn-close"
+                            data-bs-dismiss="modal">
+                    </button>
+                </div>
+
+                <!-- Modal Body -->
+                <div class="modal-body">
+
+                    <form>
+
+                        <div class="mb-3">
+                            <label class="form-label">Full Name</label>
+                            <input type="text"
+                                   class="form-control"
+                                   placeholder="Enter your name"
+                                   required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Email</label>
+                            <input type="email"
+                                   class="form-control"
+                                   placeholder="Enter your email"
+                                   required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Password</label>
+                            <input type="password"
+                                   class="form-control"
+                                   placeholder="Enter password"
+                                   required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Gender</label>
+
+                            <select class="form-select">
+                                <option>Select gender</option>
+                                <option>Male</option>
+                                <option>Female</option>
+                                <option>Other</option>
+                            </select>
+                        </div>
+
+                        <button type="submit"
+                                class="btn btn-success w-100">
+                            Submit
+                        </button>
+
+                    </form>
+
+                </div>
+
+                <!-- Modal Footer -->
+                <div class="modal-footer">
+                    <button type="button"
+                            class="btn btn-secondary"
+                            data-bs-dismiss="modal">
+                        Close
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+
+    <!-- TASK 2: RESPONSIVE GRID LAYOUT -->
+    <h2>2. Responsive Layout</h2>
+
+    <div class="layout-container">
+
+        <div class="row">
+
+            <!-- Two green boxes -->
+            <div class="col-6 col-md-2">
+                <div class="color-box green"></div>
+            </div>
+
+            <div class="col-6 col-md-2">
+                <div class="color-box green"></div>
+            </div>
+
+            <!-- Blue box -->
+            <div class="col-12 col-md-8">
+                <div class="color-box blue"></div>
+            </div>
+
+            <!-- Two red boxes -->
+            <div class="col-12 col-md-6">
+                <div class="color-box red"></div>
+            </div>
+
+            <div class="col-12 col-md-6">
+                <div class="color-box red"></div>
+            </div>
+
+            <!-- Gray box -->
+            <div class="col-12">
+                <div class="color-box gray"></div>
+            </div>
+
+            <!-- Bottom red and gray boxes -->
+            <div class="col-6">
+                <div class="color-box red"></div>
+            </div>
+
+            <div class="col-6">
+                <div class="color-box gray"></div>
+            </div>
+
+        </div>
+    </div>
+
+
+    <!-- TASK 3: RESPONSIVE IMAGES AND CAROUSEL -->
+    <h2>3. Responsive Images & Carousel</h2>
+
+    <div class="layout-container">
+
+        <!-- Mobile: Three stacked images -->
+        <div class="d-md-none">
+
+            <div class="mobile-image">
+                Image 1
+            </div>
+
+            <div class="mobile-image">
+                Image 2
+            </div>
+
+            <div class="mobile-image">
+                Image 3
+            </div>
+
+        </div>
+
+        <!-- Desktop: Bootstrap Carousel -->
+        <div id="imageCarousel"
+             class="carousel slide d-none d-md-block"
+             data-bs-ride="carousel">
+
+            <!-- Carousel indicators -->
+            <div class="carousel-indicators">
+
+                <button type="button"
+                        data-bs-target="#imageCarousel"
+                        data-bs-slide-to="0"
+                        class="active">
+                </button>
+
+                <button type="button"
+                        data-bs-target="#imageCarousel"
+                        data-bs-slide-to="1">
+                </button>
+
+                <button type="button"
+                        data-bs-target="#imageCarousel"
+                        data-bs-slide-to="2">
+                </button>
+
+            </div>
+
+            <!-- Carousel slides -->
+            <div class="carousel-inner">
+
+                <div class="carousel-item active">
+                    <h3>First Slide</h3>
+                    <p>First slide label</p>
+                    <p>Some representative content for the first slide.</p>
+                </div>
+
+                <div class="carousel-item">
+                    <h3>Second Slide</h3>
+                    <p>Second slide label</p>
+                    <p>Some representative content for the second slide.</p>
+                </div>
+
+                <div class="carousel-item">
+                    <h3>Third Slide</h3>
+                    <p>Third slide label</p>
+                    <p>Some representative content for the third slide.</p>
+                </div>
+
+            </div>
+
+            <!-- Previous button -->
+            <button class="carousel-control-prev"
+                    type="button"
+                    data-bs-target="#imageCarousel"
+                    data-bs-slide="prev">
+
+                <span class="carousel-control-prev-icon"></span>
+            </button>
+
+            <!-- Next button -->
+            <button class="carousel-control-next"
+                    type="button"
+                    data-bs-target="#imageCarousel"
+                    data-bs-slide="next">
+
+                <span class="carousel-control-next-icon"></span>
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <!-- Bootstrap JavaScript -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js">
+    </script>
+
+</body>
+</html>

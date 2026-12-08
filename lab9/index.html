@@ -1,0 +1,276 @@
+
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Шагай орхих тоглоом</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 30px;
+            font-family: Arial, sans-serif;
+            background: #f4f4f4;
+            color: #222;
+        }
+
+        .game {
+            max-width: 1000px;
+            margin: auto;
+            padding: 25px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px #0002;
+        }
+
+        h1 {
+            text-align: center;
+            color: #8b5a2b;
+        }
+
+        .shagai {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin: 25px 0;
+            flex-wrap: wrap;
+        }
+
+        .shagai div {
+            background: #f4e5d0;
+            padding: 15px;
+            border-radius: 10px;
+            font-size: 30px;
+            text-align: center;
+            min-width: 90px;
+        }
+
+        .shagai small {
+            display: block;
+            font-size: 14px;
+            margin-top: 5px;
+        }
+
+        button {
+            display: block;
+            margin: 20px auto;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 8px;
+            background: #d88b24;
+            color: white;
+            font-size: 17px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #ad6815;
+        }
+
+        #result {
+            text-align: center;
+            font-size: 20px;
+            font-weight: bold;
+            color: #8b5a2b;
+            min-height: 30px;
+        }
+
+        .player {
+            margin: 30px 0;
+        }
+
+        .player h2 {
+            font-size: 18px;
+        }
+
+        .track {
+            display: grid;
+            grid-template-columns: repeat(8, 1fr);
+            gap: 5px;
+            margin-top: 12px;
+        }
+
+        .cell {
+            height: 65px;
+            border-bottom: 4px dashed #333;
+            background: #fafafa;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 30px;
+        }
+
+        .horse {
+            font-size: 32px;
+        }
+
+        .finish {
+            color: #d22;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        #turn {
+            text-align: center;
+            font-weight: bold;
+            margin-top: 20px;
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 10px;
+            }
+
+            .game {
+                padding: 15px;
+            }
+
+            .cell {
+                height: 45px;
+                font-size: 22px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="game">
+
+    <h1>Шагай орхих</h1>
+
+    <div class="shagai">
+        <div>🐎<small>Морь</small></div>
+        <div>🐪<small>Тэмээ</small></div>
+        <div>🐑<small>Хонь</small></div>
+        <div>🐐<small>Ямаа</small></div>
+    </div>
+
+    <button onclick="throwShagai()">Шагай орхих</button>
+
+    <p id="result">Тоглоом эхлүүлэхийн тулд товч дарна уу!</p>
+
+    <div class="player">
+        <h2>Тоглогч 1 🐎</h2>
+        <div class="track" id="track1"></div>
+    </div>
+
+    <div class="player">
+        <h2>Тоглогч 2 🐎</h2>
+        <div class="track" id="track2"></div>
+    </div>
+
+    <p id="turn">Ээлж: Тоглогч 1</p>
+
+    <button onclick="resetGame()">Дахин эхлүүлэх</button>
+
+</div>
+
+<script>
+    let position1 = 0;
+    let position2 = 0;
+    let currentPlayer = 1;
+    let gameOver = false;
+
+    const results = ["Морь", "Тэмээ", "Хонь", "Ямаа"];
+    const symbols = ["🐎", "🐪", "🐑", "🐐"];
+
+    function drawTracks() {
+        const track1 = document.getElementById("track1");
+        const track2 = document.getElementById("track2");
+
+        track1.innerHTML = "";
+        track2.innerHTML = "";
+
+        for (let i = 0; i < 8; i++) {
+            const cell1 = document.createElement("div");
+            cell1.className = "cell";
+
+            if (i === position1) {
+                cell1.innerHTML = "🐎";
+            }
+
+            if (i === 7) {
+                cell1.innerHTML += '<span class="finish">FINISH</span>';
+            }
+
+            track1.appendChild(cell1);
+
+            const cell2 = document.createElement("div");
+            cell2.className = "cell";
+
+            if (i === position2) {
+                cell2.innerHTML = "🐎";
+            }
+
+            if (i === 7) {
+                cell2.innerHTML += '<span class="finish">FINISH</span>';
+            }
+
+            track2.appendChild(cell2);
+        }
+    }
+
+    function throwShagai() {
+        if (gameOver) return;
+
+        const random = Math.floor(Math.random() * 4);
+        const result = results[random];
+
+        document.getElementById("result").textContent =
+            "Шагай: " + symbols[random] + " " + result;
+
+        if (currentPlayer === 1) {
+            position1++;
+            if (position1 >= 7) {
+                position1 = 7;
+                gameOver = true;
+            }
+        } else {
+            position2++;
+            if (position2 >= 7) {
+                position2 = 7;
+                gameOver = true;
+            }
+        }
+
+        drawTracks();
+
+        if (gameOver) {
+            document.getElementById("turn").textContent =
+                "🎉 Тоглогч " + currentPlayer + " хожлоо!";
+            return;
+        }
+
+        currentPlayer = currentPlayer === 1 ? 2 : 1;
+
+        document.getElementById("turn").textContent =
+            "Ээлж: Тоглогч " + currentPlayer;
+    }
+
+    function resetGame() {
+        position1 = 0;
+        position2 = 0;
+        currentPlayer = 1;
+        gameOver = false;
+
+        document.getElementById("result").textContent =
+            "Тоглоом эхлүүлэхийн тулд товч дарна уу!";
+
+        document.getElementById("turn").textContent =
+            "Ээлж: Тоглогч 1";
+
+        drawTracks();
+    }
+
+    drawTracks();
+</script>
+
+</body>
+</html>
